@@ -42,7 +42,7 @@ export default grammar({
     parameter_list: $ => seq(
       "(",
       optional(
-        seq($.value_definition, repeat(seq(",", $.value_definition)))
+        seq($.value, repeat(seq(",", $.value)))
       ),
       ")"
     ),
@@ -70,10 +70,26 @@ export default grammar({
       $.parameter_list,
       $.block
     ),
-    value_definition: $ => seq(
-      "value",
+    value_target: $ => choice(
       $.identifier,
-      optional(seq(":", $.type)),
+      seq(
+        "{",
+        $.identifier,
+        repeat(seq(",", $.identifier)),
+        "}"
+      )
+    ),
+    value: $ => choice(
+      $.value_definition,
+      $.value_declaration
+    ),
+    value_declaration: $ => seq(
+      "value",
+      $.value_target,
+      optional(seq(":", $.type))
+    ),
+    value_definition: $ => seq(
+      $.value_declaration,
       "=",
       $.expression
     ),

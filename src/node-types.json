@@ -188,7 +188,7 @@
       "required": false,
       "types": [
         {
-          "type": "value_definition",
+          "type": "value",
           "named": true
         }
       ]
@@ -246,6 +246,44 @@
     }
   },
   {
+    "type": "value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "value_declaration",
+          "named": true
+        },
+        {
+          "type": "value_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "value_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "value_target",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "value_definition",
     "named": true,
     "fields": {},
@@ -258,11 +296,22 @@
           "named": true
         },
         {
-          "type": "identifier",
+          "type": "value_declaration",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "value_target",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
         {
-          "type": "type",
+          "type": "identifier",
           "named": true
         }
       ]

@@ -137,7 +137,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "value_definition"
+                  "name": "value"
                 },
                 {
                   "type": "REPEAT",
@@ -150,7 +150,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "value_definition"
+                        "name": "value"
                       }
                     ]
                   }
@@ -268,7 +268,62 @@
         }
       ]
     },
-    "value_definition": {
+    "value_target": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "{"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "identifier"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": ","
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "identifier"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "STRING",
+              "value": "}"
+            }
+          ]
+        }
+      ]
+    },
+    "value": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "value_definition"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "value_declaration"
+        }
+      ]
+    },
+    "value_declaration": {
       "type": "SEQ",
       "members": [
         {
@@ -277,7 +332,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "identifier"
+          "name": "value_target"
         },
         {
           "type": "CHOICE",
@@ -299,6 +354,15 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "value_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "value_declaration"
         },
         {
           "type": "STRING",
