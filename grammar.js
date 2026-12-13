@@ -16,13 +16,37 @@ export default grammar({
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
     _definition: $ => choice(
       $.function_definition,
+      $.class_definition,
+      $.interface_definition,
       $.value_definition
+    ),
+    block: $ => seq(
+      "{",
+      "}"
+    ),
+    data_class_definition: $ => seq(
+      "data",
+      $.identifier,
+      "(",
+      ")",
+      $.block
+    ),
+    class_definition: $ => seq(
+      "class",
+      $.identifier,
+      $.block
+    ),
+    interface_definition: $ => seq(
+      "interface",
+      $.identifier,
+      $.block
     ),
     function_definition: $ => seq(
       "function",
       $.identifier,
       "(",
       ")",
+      $.block
     ),
     value_definition: $ => seq(
       "value",
