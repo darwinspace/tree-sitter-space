@@ -8,27 +8,7 @@
       "required": false,
       "types": [
         {
-          "type": "class_definition",
-          "named": true
-        },
-        {
-          "type": "data_class_definition",
-          "named": true
-        },
-        {
-          "type": "expression",
-          "named": true
-        },
-        {
-          "type": "function_definition",
-          "named": true
-        },
-        {
-          "type": "interface_definition",
-          "named": true
-        },
-        {
-          "type": "value_definition",
+          "type": "statement",
           "named": true
         }
       ]
@@ -42,6 +22,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "block",
+          "named": true
+        },
         {
           "type": "expression",
           "named": true
@@ -62,7 +46,7 @@
       "required": true,
       "types": [
         {
-          "type": "block",
+          "type": "closed_class_body",
           "named": true
         },
         {
@@ -70,7 +54,88 @@
           "named": true
         },
         {
+          "type": "inheritance_list",
+          "named": true
+        },
+        {
           "type": "parameter_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "closed_class_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "constructor_definition",
+          "named": true
+        },
+        {
+          "type": "destructor_definition",
+          "named": true
+        },
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "function_definition",
+          "named": true
+        },
+        {
+          "type": "value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "constructor_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "data_class_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "constructor_definition",
+          "named": true
+        },
+        {
+          "type": "destructor_definition",
+          "named": true
+        },
+        {
+          "type": "function_definition",
+          "named": true
+        },
+        {
+          "type": "value_definition",
           "named": true
         }
       ]
@@ -85,7 +150,7 @@
       "required": true,
       "types": [
         {
-          "type": "block",
+          "type": "data_class_body",
           "named": true
         },
         {
@@ -93,7 +158,84 @@
           "named": true
         },
         {
+          "type": "inheritance_list",
+          "named": true
+        },
+        {
           "type": "parameter_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "class_definition",
+          "named": true
+        },
+        {
+          "type": "data_class_definition",
+          "named": true
+        },
+        {
+          "type": "function_definition",
+          "named": true
+        },
+        {
+          "type": "interface_definition",
+          "named": true
+        },
+        {
+          "type": "value_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "destructor_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "entity",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "definition",
+          "named": true
+        },
+        {
+          "type": "include",
+          "named": true
+        },
+        {
+          "type": "namespace",
           "named": true
         }
       ]
@@ -119,6 +261,25 @@
     }
   },
   {
+    "type": "function_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "function_definition",
     "named": true,
     "fields": {},
@@ -131,11 +292,64 @@
           "named": true
         },
         {
-          "type": "identifier",
+          "type": "function_declaration",
           "named": true
         },
         {
-          "type": "parameter_list",
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "include",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "qualified_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "inheritance_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "interface_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "function_definition",
+          "named": true
+        },
+        {
+          "type": "value",
           "named": true
         }
       ]
@@ -150,11 +364,15 @@
       "required": true,
       "types": [
         {
-          "type": "block",
+          "type": "identifier",
           "named": true
         },
         {
-          "type": "identifier",
+          "type": "inheritance_list",
+          "named": true
+        },
+        {
+          "type": "interface_body",
           "named": true
         }
       ]
@@ -180,6 +398,21 @@
     }
   },
   {
+    "type": "namespace",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "qualified_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "parameter_list",
     "named": true,
     "fields": {},
@@ -195,6 +428,36 @@
     }
   },
   {
+    "type": "qualified_identifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "return_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -204,23 +467,30 @@
       "required": false,
       "types": [
         {
-          "type": "class_definition",
+          "type": "entity",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "definition",
           "named": true
         },
         {
-          "type": "data_class_definition",
+          "type": "expression",
           "named": true
         },
         {
-          "type": "function_definition",
-          "named": true
-        },
-        {
-          "type": "interface_definition",
-          "named": true
-        },
-        {
-          "type": "value_definition",
+          "type": "return_statement",
           "named": true
         }
       ]
@@ -330,6 +600,10 @@
     "named": false
   },
   {
+    "type": ".",
+    "named": false
+  },
+  {
     "type": ":",
     "named": false
   },
@@ -350,7 +624,19 @@
     "named": false
   },
   {
+    "type": "closed",
+    "named": false
+  },
+  {
+    "type": "constructor",
+    "named": false
+  },
+  {
     "type": "data",
+    "named": false
+  },
+  {
+    "type": "destructor",
     "named": false
   },
   {
@@ -362,12 +648,24 @@
     "named": true
   },
   {
+    "type": "include",
+    "named": false
+  },
+  {
     "type": "interface",
+    "named": false
+  },
+  {
+    "type": "namespace",
     "named": false
   },
   {
     "type": "number",
     "named": true
+  },
+  {
+    "type": "return",
+    "named": false
   },
   {
     "type": "string",

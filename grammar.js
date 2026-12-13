@@ -1,5 +1,5 @@
 /**
- * @file Space Description
+ * @file Space parser
  * @author Darwin Delgado <darwindp@outlook.com>
  * @license MIT
  */
@@ -9,35 +9,47 @@
 
 export default grammar({
   name: "space",
-
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: $ => repeat($._definition),
+    source_file: $ => repeat($.entity),
+    entity: $ => choice(
+      $.include,
+      $.namespace,
+      $.definition,
+    ),
+    include: $ => seq("include", $.qualified_identifier),
+    namespace: $ => seq("namespace", $.qualified_identifier),
+    qualified_identifier: $ => seq($.identifier, repeat(seq(".", $.identifier))),
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
-    _definition: $ => choice(
+    definition: $ => choice(
       $.function_definition,
       $.data_class_definition,
       $.class_definition,
       $.interface_definition,
       $.value_definition
     ),
-    _statement: $ => choice(
-      $._definition,
+    statement: $ => choice(
+      $.definition,
+      $.expression,
+      $.return_statement
+    ),
+    return_statement: $ => seq(
+      "return",
       $.expression
     ),
     block: $ => seq(
       "{",
-      repeat($._statement),
+      repeat($.statement),
       "}"
     ),
-    type: $ => choice(
-      seq(
-        $.identifier,
-        "<",
-        seq($.type, repeat(seq(",", $.type))),
-        ">"
-      ),
-      $.identifier
+    type: $ => seq(
+      $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      )
     ),
     parameter_list: $ => seq(
       "(",
@@ -46,28 +58,97 @@ export default grammar({
       ),
       ")"
     ),
-    data_class_definition: $ => seq(
-      "data",
-      "class",
-      $.identifier,
+    inheritance_list: $ => seq($.type, repeat(seq(",", $.type))),
+    constructor_definition: $ => seq(
+      "constructor",
       $.parameter_list,
-      optional($.block)
+      $.block
+    ),
+    destructor_definition: $ => seq(
+      "destructor",
+      $.parameter_list,
+      $.block
+    ),
+    class_body: $ => seq(
+      "{",
+      repeat(choice(
+        $.value,
+        $.constructor_definition,
+        $.destructor_definition,
+        $.function_definition
+      )),
+      "}"
     ),
     class_definition: $ => seq(
       "class",
       $.identifier,
       optional($.parameter_list),
-      $.block
+      optional(seq(":", $.inheritance_list)),
+      $.class_body
+    ),
+    closed_class_body: $ => seq(
+      "{",
+      repeat(choice(
+        $.value,
+        $.constructor_definition,
+        $.destructor_definition,
+        $._function
+      )),
+      "}"
+    ),
+    class_definition: $ => seq(
+      "closed",
+      "class",
+      $.identifier,
+      optional($.parameter_list),
+      optional(seq(":", $.inheritance_list)),
+      $.closed_class_body
+    ),
+    data_class_body: $ => seq(
+      "{",
+      repeat(choice(
+        $.value_definition,
+        $.constructor_definition,
+        $.destructor_definition,
+        $.function_definition
+      )),
+      "}"
+    ),
+    data_class_definition: $ => seq(
+      "data",
+      "class",
+      $.identifier,
+      $.parameter_list,
+      optional(seq(":", $.inheritance_list)),
+      optional($.data_class_body)
+    ),
+    interface_body: $ => seq(
+      "{",
+      repeat(choice(
+        $.value,
+        $._function
+      )),
+      "}"
     ),
     interface_definition: $ => seq(
+      optional("closed"),
       "interface",
       $.identifier,
-      $.block
+      optional(seq(":", $.inheritance_list)),
+      $.interface_body
     ),
-    function_definition: $ => seq(
+    _function: $ => choice(
+      $.function_definition,
+      $.function_declaration
+    ),
+    function_declaration: $ => seq(
       "function",
       $.identifier,
       $.parameter_list,
+    ),
+    function_definition: $ => seq(
+      $.function_declaration,
+      optional(seq(":", $.type)),
       $.block
     ),
     value_target: $ => choice(
@@ -106,13 +187,9 @@ export default grammar({
     call_expression: $ => seq(
       $.identifier,
       "(",
-      optional(
-        seq(
-          $.expression,
-          repeat(seq(",", $.expression))
-        )
-      ),
-      ")"
+      optional(seq($.expression, repeat(seq(",", $.expression)))),
+      ")",
+      optional($.block)
     )
   }
 });
