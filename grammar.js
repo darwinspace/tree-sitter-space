@@ -98,7 +98,7 @@ export default grammar({
       ),
       optional($.parameter_list),
       optional(seq(":", $.inheritance_list)),
-      $.class_body
+      optional($.class_body)
     ),
     closed_class_body: $ => seq(
       "{",
@@ -123,7 +123,7 @@ export default grammar({
       ),
       optional($.parameter_list),
       optional(seq(":", $.inheritance_list)),
-      $.closed_class_body
+      optional($.closed_class_body)
     ),
     data_class_body: $ => seq(
       "{",
@@ -170,7 +170,7 @@ export default grammar({
         )
       ),
       optional(seq(":", $.inheritance_list)),
-      $.interface_body
+      optional($.interface_body)
     ),
     _function: $ => choice(
       $.function_definition,
@@ -235,10 +235,24 @@ export default grammar({
     default: $ => "default",
     call_expression: $ => seq(
       $.qualified_identifier,
-      "(",
-      optional(seq($.expression, repeat(seq(",", $.expression)))),
-      ")",
-      optional($.block)
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
+      choice(
+          seq(
+            "(",
+            optional(seq($.expression, repeat(seq(",", $.expression)))),
+            ")",
+            optional($.block)
+          ),
+          $.block
+        )
     )
   }
 });
+
+// main<>() or buildList<> {}
