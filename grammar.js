@@ -16,6 +16,7 @@ export default grammar({
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
     _definition: $ => choice(
       $.function_definition,
+      $.data_class_definition,
       $.class_definition,
       $.interface_definition,
       $.value_definition
@@ -26,6 +27,7 @@ export default grammar({
     ),
     data_class_definition: $ => seq(
       "data",
+      "class",
       $.identifier,
       "(",
       ")",
