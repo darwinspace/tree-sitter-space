@@ -22,6 +22,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "data_class_definition"
+        },
+        {
+          "type": "SYMBOL",
           "name": "class_definition"
         },
         {
@@ -53,6 +57,10 @@
         {
           "type": "STRING",
           "value": "data"
+        },
+        {
+          "type": "STRING",
+          "value": "class"
         },
         {
           "type": "SYMBOL",
