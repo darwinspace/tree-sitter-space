@@ -225,14 +225,14 @@ export default grammar({
       $.number,
       $.string,
       $.boolean,
-      $.null_literal,
-      $._default
+      $.null,
+      $.default
     ),
     number: $ => /[0-9]+/,
     string: $ => /"[^"]*"/,
-    null_literal: $ => "null",
+    null: $ => "null",
     boolean: $ => choice("true", "false"),
-    _default: $ => "default",
+    default: $ => "default",
     call_expression: $ => seq(
       $.qualified_identifier,
       "(",

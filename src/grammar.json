@@ -1123,11 +1123,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "null_literal"
+          "name": "null"
         },
         {
           "type": "SYMBOL",
-          "name": "_default"
+          "name": "default"
         }
       ]
     },
@@ -1139,7 +1139,7 @@
       "type": "PATTERN",
       "value": "\"[^\"]*\""
     },
-    "null_literal": {
+    "null": {
       "type": "STRING",
       "value": "null"
     },
@@ -1156,7 +1156,7 @@
         }
       ]
     },
-    "_default": {
+    "default": {
       "type": "STRING",
       "value": "default"
     },

@@ -486,14 +486,18 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "boolean",
           "named": true
         },
         {
-          "type": "null_literal",
+          "type": "default",
+          "named": true
+        },
+        {
+          "type": "null",
           "named": true
         },
         {
@@ -751,7 +755,7 @@
   },
   {
     "type": "default",
-    "named": false
+    "named": true
   },
   {
     "type": "destructor",
@@ -782,7 +786,7 @@
     "named": false
   },
   {
-    "type": "null_literal",
+    "type": "null",
     "named": true
   },
   {
