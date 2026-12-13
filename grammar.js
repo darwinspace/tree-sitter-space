@@ -21,8 +21,13 @@ export default grammar({
       $.interface_definition,
       $.value_definition
     ),
+    _statement: $ => choice(
+      $._definition,
+      $.call_expression
+    ),
     block: $ => seq(
       "{",
+      repeat($._statement),
       "}"
     ),
     data_class_definition: $ => seq(
@@ -31,7 +36,7 @@ export default grammar({
       $.identifier,
       "(",
       ")",
-      $.block
+      optional($.block)
     ),
     class_definition: $ => seq(
       "class",
@@ -61,6 +66,17 @@ export default grammar({
       $.string
     ),
     number: $ => /[0-9]+/,
-    string: $ => /"[^"]*"/
+    string: $ => /"[^"]*"/,
+    call_expression: $ => seq(
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $.expression,
+          repeat(seq(",", $.expression))
+        )
+      ),
+      ")"
+    )
   }
 });
