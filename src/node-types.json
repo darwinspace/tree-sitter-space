@@ -106,6 +106,10 @@
         {
           "type": "parameter_list",
           "named": true
+        },
+        {
+          "type": "type",
+          "named": true
         }
       ]
     }
@@ -163,6 +167,10 @@
         },
         {
           "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         }
       ]
@@ -236,6 +244,10 @@
         },
         {
           "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         }
       ]
@@ -454,6 +466,10 @@
         },
         {
           "type": "interface_body",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         }
       ]

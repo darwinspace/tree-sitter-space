@@ -89,6 +89,13 @@ export default grammar({
     class_definition: $ => seq(
       "class",
       $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
       optional($.parameter_list),
       optional(seq(":", $.inheritance_list)),
       $.class_body
@@ -107,6 +114,13 @@ export default grammar({
       "closed",
       "class",
       $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
       optional($.parameter_list),
       optional(seq(":", $.inheritance_list)),
       $.closed_class_body
@@ -125,6 +139,13 @@ export default grammar({
       "data",
       "class",
       $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
       $.parameter_list,
       optional(seq(":", $.inheritance_list)),
       optional($.data_class_body)
@@ -141,6 +162,13 @@ export default grammar({
       optional("closed"),
       "interface",
       $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
       optional(seq(":", $.inheritance_list)),
       $.interface_body
     ),
@@ -151,6 +179,13 @@ export default grammar({
     function_declaration: $ => seq(
       "function",
       $.identifier,
+      optional(
+        seq(
+          "<",
+          seq($.type, repeat(seq(",", $.type))),
+          ">"
+        )
+      ),
       $.parameter_list,
       optional(seq(":", $.type))
     ),
