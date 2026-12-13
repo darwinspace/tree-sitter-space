@@ -1139,10 +1139,6 @@
       "type": "PATTERN",
       "value": "\"[^\"]*\""
     },
-    "null": {
-      "type": "STRING",
-      "value": "null"
-    },
     "boolean": {
       "type": "CHOICE",
       "members": [
@@ -1155,6 +1151,10 @@
           "value": "false"
         }
       ]
+    },
+    "null": {
+      "type": "STRING",
+      "value": "null"
     },
     "default": {
       "type": "STRING",

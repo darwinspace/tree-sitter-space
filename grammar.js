@@ -230,8 +230,8 @@ export default grammar({
     ),
     number: $ => /[0-9]+/,
     string: $ => /"[^"]*"/,
-    null: $ => "null",
     boolean: $ => choice("true", "false"),
+    null: $ => "null",
     default: $ => "default",
     call_expression: $ => seq(
       $.qualified_identifier,
