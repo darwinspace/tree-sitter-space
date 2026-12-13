@@ -23,24 +23,40 @@ export default grammar({
     ),
     _statement: $ => choice(
       $._definition,
-      $.call_expression
+      $.expression
     ),
     block: $ => seq(
       "{",
       repeat($._statement),
       "}"
     ),
+    type: $ => choice(
+      seq(
+        $.identifier,
+        "<",
+        seq($.type, repeat(seq(",", $.type))),
+        ">"
+      ),
+      $.identifier
+    ),
+    parameter_list: $ => seq(
+      "(",
+      optional(
+        seq($.value_definition, repeat(seq(",", $.value_definition)))
+      ),
+      ")"
+    ),
     data_class_definition: $ => seq(
       "data",
       "class",
       $.identifier,
-      "(",
-      ")",
+      $.parameter_list,
       optional($.block)
     ),
     class_definition: $ => seq(
       "class",
       $.identifier,
+      optional($.parameter_list),
       $.block
     ),
     interface_definition: $ => seq(
@@ -51,17 +67,21 @@ export default grammar({
     function_definition: $ => seq(
       "function",
       $.identifier,
-      "(",
-      ")",
+      $.parameter_list,
       $.block
     ),
     value_definition: $ => seq(
       "value",
       $.identifier,
+      optional(seq(":", $.type)),
       "=",
       $.expression
     ),
     expression: $ => choice(
+      $.literal_expression,
+      $.call_expression
+    ),
+    literal_expression: $ => choice(
       $.number,
       $.string
     ),
