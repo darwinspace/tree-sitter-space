@@ -98,6 +98,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "closed_class_definition"
+        },
+        {
+          "type": "SYMBOL",
           "name": "interface_definition"
         },
         {
@@ -119,7 +123,28 @@
         },
         {
           "type": "SYMBOL",
+          "name": "assignment_statement"
+        },
+        {
+          "type": "SYMBOL",
           "name": "return_statement"
+        }
+      ]
+    },
+    "assignment_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
         }
       ]
     },
@@ -691,15 +716,6 @@
         {
           "type": "SYMBOL",
           "name": "parameter_list"
-        }
-      ]
-    },
-    "function_definition": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "function_declaration"
         },
         {
           "type": "CHOICE",
@@ -721,6 +737,15 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "function_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "function_declaration"
         },
         {
           "type": "SYMBOL",
@@ -837,6 +862,10 @@
     "expression": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
         {
           "type": "SYMBOL",
           "name": "literal_expression"

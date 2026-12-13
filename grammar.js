@@ -24,13 +24,20 @@ export default grammar({
       $.function_definition,
       $.data_class_definition,
       $.class_definition,
+      $.closed_class_definition,
       $.interface_definition,
       $.value_definition
     ),
     statement: $ => choice(
       $.definition,
       $.expression,
+      $.assignment_statement,
       $.return_statement
+    ),
+    assignment_statement: $ => seq(
+      $.identifier,
+      "=",
+      $.expression
     ),
     return_statement: $ => seq(
       "return",
@@ -145,10 +152,10 @@ export default grammar({
       "function",
       $.identifier,
       $.parameter_list,
+      optional(seq(":", $.type))
     ),
     function_definition: $ => seq(
       $.function_declaration,
-      optional(seq(":", $.type)),
       $.block
     ),
     value_target: $ => choice(
@@ -175,6 +182,7 @@ export default grammar({
       $.expression
     ),
     expression: $ => choice(
+      $.identifier,
       $.literal_expression,
       $.call_expression
     ),
