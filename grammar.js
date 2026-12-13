@@ -217,18 +217,24 @@ export default grammar({
       $.expression
     ),
     expression: $ => choice(
-      $.identifier,
+      $.qualified_identifier,
       $.literal_expression,
       $.call_expression
     ),
     literal_expression: $ => choice(
       $.number,
-      $.string
+      $.string,
+      $.boolean,
+      $.null_literal,
+      $._default
     ),
     number: $ => /[0-9]+/,
     string: $ => /"[^"]*"/,
+    null_literal: $ => "null",
+    boolean: $ => choice("true", "false"),
+    _default: $ => "default",
     call_expression: $ => seq(
-      $.identifier,
+      $.qualified_identifier,
       "(",
       optional(seq($.expression, repeat(seq(",", $.expression)))),
       ")",
