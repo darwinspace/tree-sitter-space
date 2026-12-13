@@ -96,7 +96,7 @@ export default grammar({
       )),
       "}"
     ),
-    class_definition: $ => seq(
+    closed_class_definition: $ => seq(
       "closed",
       "class",
       $.identifier,

@@ -38,34 +38,7 @@
     }
   },
   {
-    "type": "class_definition",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "closed_class_body",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "inheritance_list",
-          "named": true
-        },
-        {
-          "type": "parameter_list",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "closed_class_body",
+    "type": "class_body",
     "named": true,
     "fields": {},
     "children": {
@@ -81,15 +54,38 @@
           "named": true
         },
         {
-          "type": "function_declaration",
-          "named": true
-        },
-        {
           "type": "function_definition",
           "named": true
         },
         {
           "type": "value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "class_body",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inheritance_list",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
           "named": true
         }
       ]
